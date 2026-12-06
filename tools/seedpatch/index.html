@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeedPatch - BIP39 seed checker & last-word finder</title>
+  <meta name="description" content="Check a BIP39 seed phrase and find valid last words if the final word is missing. Runs entirely in your browser.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="site-top">
+      <div>
+        <p class="site-name"><a href="../../index.html">coin tools</a></p>
+        <p class="site-tag">small crypto tools. no servers. no nonsense.</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../index.html">home</a>
+        <a href="../../index.html#tools" class="active">tools</a>
+        <a href="../../README.md">about</a>
+        <a href="#donate">donate</a>
+      </nav>
+    </div>
+
+    <div class="intro">
+      <h1>SeedPatch</h1>
+      <p>A tiny BIP39 seed phrase checker &amp; last-word finder. For when you wrote down 11 words and got distracted.</p>
+    </div>
+
+    <div class="note note-warn">
+      <div class="note-title">before you type anything sensitive</div>
+      <ul>
+        <li><strong>This runs 100% in your browser.</strong> No servers, no analytics, no network requests. Disconnect your internet and it still works.</li>
+        <li><strong>For a real seed phrase (one that holds money):</strong> save this page and use it on an offline computer.</li>
+        <li>Never share your seed phrase with anyone. Not â€œsupportâ€, not â€œvalidatorsâ€, nobody.</li>
+      </ul>
+      <div class="actions" style="margin-top:10px;">
+        <button type="button" class="btn btn-small" id="btn-download">download offline copy</button>
+        <span class="muted small" id="download-note"></span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="field">
+        <label for="mnemonic">your seed phrase</label>
+        <p class="field-hint">Type or paste your words, separated by spaces. Works with 12/15/18/21/24 words. If youâ€™re missing the <em>last</em> word, type the rest and itâ€™ll show the valid options.</p>
+        <textarea id="mnemonic" class="mono-input" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon ..."></textarea>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <div class="field" style="max-width:220px;">
+          <label for="word-count">expecting</label>
+          <select id="word-count">
+            <option value="auto" selected>auto-detect</option>
+            <option value="12">12 words</option>
+            <option value="15">15 words</option>
+            <option value="18">18 words</option>
+            <option value="21">21 words</option>
+            <option value="24">24 words</option>
+          </select>
+        </div>
+        <div class="field" style="flex:0 0 auto;">
+          <label>&nbsp;</label>
+          <label class="muted small" style="display:flex; align-items:center; gap:8px; font-weight:400; padding-bottom:10px;">
+            <input type="checkbox" id="show-words"> hide words
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-check">check it</button>
+        <button type="button" class="btn btn-ghost" id="btn-clear">clear</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="status-text">Waiting for a seed phrase.</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-bottom:12px;">
+        <h2 style="margin:0;">result</h2>
+        <span class="muted small mono" id="word-summary"></span>
+      </div>
+      <div id="word-chips" class="word-chips"></div>
+      <div id="details" class="details">
+        <p class="muted">Nothing to show yet.</p>
+      </div>
+    </div>
+
+    <div class="box" id="lastword-panel" style="display:none;">
+      <div style="display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; margin-bottom:8px;">
+        <h2 style="margin:0;">possible last words</h2>
+        <span class="muted small mono" id="lastword-note"></span>
+      </div>
+      <p class="muted small" id="lastword-explain" style="margin-top:0;"></p>
+      <div id="lastword-list" class="lastword-list"></div>
+      <p class="muted small" id="lastword-footnote"></p>
+    </div>
+
+    <div class="box">
+      <h2>what this checks</h2>
+      <p class="muted small" style="margin-top:0;">A BIP39 seed phrase isnâ€™t just random words. The last word includes a checksum (a fingerprint of the rest). That means only some last words are valid for a given set of starting words.</p>
+      <ul class="kv muted small">
+        <li>12 words = 128 bits entropy + 4-bit checksum (128 valid last words when 11 are known)</li>
+        <li>24 words = 256 bits entropy + 8-bit checksum (8 valid last words when 23 are known)</li>
+        <li>This tool checks the checksum and can compute the valid last-word options.</li>
+        <li>It does <strong>not</strong> generate seeds, derive keys, or check a BIP39 passphrase (â€œ25th wordâ€).</li>
+      </ul>
+    </div>
+
+    <footer class="footer" id="donate">
+      <div class="footer-left">
+        <p class="made-by">made by a human. no company behind this.</p>
+        <p class="muted small">part of <a href="../../index.html">coin tools</a> &middot; open source &middot; no tracking</p>
+      </div>
+      <div class="footer-right">
+        <p><strong>tips:</strong></p>
+        <div class="donation">
+          <span class="coin-label">BTC</span>
+          <code class="addr" id="btc-addr">15MMb621Kmkwv1Y6YkBztZW21QYradkKSb</code>
+          <button type="button" class="btn btn-tiny" data-copy="btc-addr">copy</button>
+        </div>
+        <div class="donation">
+          <span class="coin-label xmr">XMR</span>
+          <code class="addr" id="xmr-addr">45vCAwDeXLLB3j8LBy9tWQLAQNzSohrBhDcZJUBsvtbQ9xnQDGCv9bM7Wz6JSMNw1EThb88PxxU42f5XvxqB9Vor7st7qic</code>
+          <button type="button" class="btn btn-tiny" data-copy="xmr-addr">copy</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="wordlist.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>
+

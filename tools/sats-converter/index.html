@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sats Converter - coin tools</title>
+  <meta name="description" content="Convert between sats, BTC, and fiat. Simple, offline, no API calls.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="site-top">
+      <div>
+        <p class="site-name"><a href="../../index.html">coin tools</a></p>
+        <p class="site-tag">small crypto tools. no servers. no nonsense.</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../index.html">home</a>
+        <a href="../../index.html#tools" class="active">tools</a>
+        <a href="../../README.md">about</a>
+        <a href="#donate">donate</a>
+      </nav>
+    </div>
+
+    <div class="intro">
+      <h1>Sats Converter</h1>
+      <p>Convert between sats, BTC, and fiat. No price feeds, no API calls &mdash; you type the price yourself.</p>
+    </div>
+
+    <div class="box" style="max-width: 720px;">
+      <div class="field">
+        <label for="c-price">BTC price (fiat per 1 BTC)</label>
+        <input type="text" id="c-price" class="mono-input" value="100000" placeholder="e.g. 100000">
+        <p class="field-hint">Set this to whatever price you want. It's just math.</p>
+      </div>
+
+      <div class="field">
+        <label for="c-currency">currency label</label>
+        <input type="text" id="c-currency" value="USD" placeholder="USD">
+      </div>
+
+      <hr style="border:none;border-top:1px solid #e3ddd0;margin:16px 0;">
+
+      <div class="field">
+        <label for="c-sats">sats</label>
+        <input type="text" id="c-sats" class="mono-input" placeholder="1000">
+      </div>
+
+      <div class="field">
+        <label for="c-btc">BTC</label>
+        <input type="text" id="c-btc" class="mono-input" placeholder="0.00001000">
+      </div>
+
+      <div class="field">
+        <label for="c-fiat" id="c-fiat-label">fiat (USD)</label>
+        <input type="text" id="c-fiat" class="mono-input" placeholder="1.00">
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-clear">clear amounts</button>
+      </div>
+
+      <p id="c-note" class="muted small" style="margin-top:12px;"></p>
+    </div>
+
+    <div class="box" style="max-width: 720px;">
+      <h2>quick reference</h2>
+      <div id="ref-table" class="muted small" style="font-family: var(--mono); line-height: 1.9;"></div>
+    </div>
+
+    <footer class="footer" id="donate">
+      <div class="footer-left">
+        <p class="made-by">made by a human. no company behind this.</p>
+        <p class="muted small">part of <a href="../../index.html">coin tools</a></p>
+      </div>
+      <div class="footer-right">
+        <p><strong>tips:</strong></p>
+        <div class="donation">
+          <span class="coin-label">BTC</span>
+          <code class="addr" id="btc-addr">15MMb621Kmkwv1Y6YkBztZW21QYradkKSb</code>
+          <button type="button" class="btn btn-tiny" data-copy="btc-addr">copy</button>
+        </div>
+        <div class="donation">
+          <span class="coin-label xmr">XMR</span>
+          <code class="addr" id="xmr-addr">45vCAwDeXLLB3j8LBy9tWQLAQNzSohrBhDcZJUBsvtbQ9xnQDGCv9bM7Wz6JSMNw1EThb88PxxU42f5XvxqB9Vor7st7qic</code>
+          <button type="button" class="btn btn-tiny" data-copy="xmr-addr">copy</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>
+

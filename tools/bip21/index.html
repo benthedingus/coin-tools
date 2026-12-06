@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitcoin Payment Link - coin tools</title>
+  <meta name="description" content="Build a BIP21 bitcoin: payment link with amount, label, and message. Get a QR code and a shareable link.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="site-top">
+      <div>
+        <p class="site-name"><a href="../../index.html">coin tools</a></p>
+        <p class="site-tag">small crypto tools. no servers. no nonsense.</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../index.html">home</a>
+        <a href="../../index.html#tools" class="active">tools</a>
+        <a href="../../README.md">about</a>
+        <a href="#donate">donate</a>
+      </nav>
+    </div>
+
+    <div class="intro">
+      <h1>Bitcoin Payment Link</h1>
+      <p>Build a <code>bitcoin:</code> payment link (BIP21) with an amount, label, and message. Handy for invoices, tips, or "pay me" buttons.</p>
+    </div>
+
+    <div class="split">
+      <div class="box">
+        <h2>details</h2>
+
+        <div class="field">
+          <label for="b-address">Bitcoin address</label>
+          <input type="text" id="b-address" class="mono-input" placeholder="bc1q...">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="b-amount">amount (BTC)</label>
+            <input type="text" id="b-amount" class="mono-input" placeholder="0.001">
+          </div>
+          <div class="field">
+            <label for="b-sats">or sats</label>
+            <input type="text" id="b-sats" class="mono-input" placeholder="100000">
+          </div>
+        </div>
+        <p class="field-hint" style="margin-top:8px;">Fill either BTC or sats (the other will sync). Leave both empty for an "any amount" request.</p>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="b-label">label (optional)</label>
+          <input type="text" id="b-label" placeholder="e.g. Coffee fund">
+        </div>
+
+        <div class="field">
+          <label for="b-message">message (optional)</label>
+          <input type="text" id="b-message" placeholder="e.g. thanks for the help">
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="btn-build">build link</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">clear</button>
+        </div>
+        <p id="b-status" class="muted small" style="margin-top:10px;"></p>
+      </div>
+
+      <div class="box">
+        <h2>output</h2>
+
+        <div class="field">
+          <label for="b-uri">BIP21 URI</label>
+          <textarea id="b-uri" class="mono-input" rows="3" readonly></textarea>
+          <div class="actions" style="margin-top:8px;">
+            <button type="button" class="btn btn-small" id="btn-copy-uri">copy link</button>
+            <a id="b-open" class="btn btn-small btn-ghost" href="#" style="text-decoration:none;">open in wallet</a>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <label class="field-label" style="display:block;font-weight:600;margin-bottom:8px;font-size:14px;">QR code</label>
+          <div class="output-area" style="text-align:center;">
+            <div id="qr-output" class="qr-preview" style="display:inline-block;">
+              <div class="muted small" style="padding:24px 16px;">QR will show up here</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-small btn-ghost" id="btn-download-qr">download QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer" id="donate">
+      <div class="footer-left">
+        <p class="made-by">made by a human. no company behind this.</p>
+        <p class="muted small">part of <a href="../../index.html">coin tools</a></p>
+      </div>
+      <div class="footer-right">
+        <p><strong>tips:</strong></p>
+        <div class="donation">
+          <span class="coin-label">BTC</span>
+          <code class="addr" id="btc-addr">15MMb621Kmkwv1Y6YkBztZW21QYradkKSb</code>
+          <button type="button" class="btn btn-tiny" data-copy="btc-addr">copy</button>
+        </div>
+        <div class="donation">
+          <span class="coin-label xmr">XMR</span>
+          <code class="addr" id="xmr-addr">45vCAwDeXLLB3j8LBy9tWQLAQNzSohrBhDcZJUBsvtbQ9xnQDGCv9bM7Wz6JSMNw1EThb88PxxU42f5XvxqB9Vor7st7qic</code>
+          <button type="button" class="btn btn-tiny" data-copy="xmr-addr">copy</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../qr/qrcode.js"></script>
+  <script src="../../app.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>
+

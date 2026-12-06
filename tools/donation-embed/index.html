@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donation Widget Builder - coin tools</title>
+  <meta name="description" content="Make a small crypto donation widget for your website. Bitcoin and Monero, customizable, copy-paste embed code.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="site-top">
+      <div>
+        <p class="site-name"><a href="../../index.html">coin tools</a></p>
+        <p class="site-tag">small crypto tools. no servers. no nonsense.</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../index.html">home</a>
+        <a href="../../index.html#tools" class="active">tools</a>
+        <a href="../../README.md">about</a>
+        <a href="#donate">donate</a>
+      </nav>
+    </div>
+
+    <div class="intro">
+      <h1>Donation Widget Builder</h1>
+      <p>Make a small donation box for your website. Add your BTC/XMR addresses, tweak the look, then copy the embed code.</p>
+    </div>
+
+    <div class="split">
+      <div class="box">
+        <h2>settings</h2>
+
+        <div class="field">
+          <label for="w-title">title</label>
+          <input type="text" id="w-title" value="Support my work">
+        </div>
+
+        <div class="field">
+          <label for="w-message">message</label>
+          <textarea id="w-message" rows="3">If this was useful, a small tip helps keep it going.</textarea>
+        </div>
+
+        <div class="field">
+          <label for="w-btc">Bitcoin address (optional)</label>
+          <input type="text" id="w-btc" class="mono-input" placeholder="bc1q...">
+        </div>
+
+        <div class="field">
+          <label for="w-xmr">Monero address (optional)</label>
+          <input type="text" id="w-xmr" class="mono-input" placeholder="4... or 8...">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="w-accent">accent color</label>
+            <input type="text" id="w-accent" class="mono-input" value="#3f6a4a">
+          </div>
+          <div class="field">
+            <label for="w-bg">background</label>
+            <input type="text" id="w-bg" class="mono-input" value="#fbf8f1">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <div class="field">
+            <label for="w-border">border color</label>
+            <input type="text" id="w-border" class="mono-input" value="#d8d1c2">
+          </div>
+          <div class="field">
+            <label for="w-radius">corner roundness (px)</label>
+            <input type="number" id="w-radius" min="0" max="24" value="2">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <div class="field">
+            <label for="w-width">max width (px)</label>
+            <input type="number" id="w-width" min="200" max="900" value="420">
+          </div>
+          <div class="field">
+            <label for="w-font">font</label>
+            <select id="w-font">
+              <option value="system" selected>system (sans)</option>
+              <option value="serif">serif</option>
+              <option value="mono">monospace</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn" id="btn-refresh">update preview</button>
+          <button type="button" class="btn btn-ghost" id="btn-copy-embed">copy embed code</button>
+        </div>
+        <p id="w-status" class="muted small" style="margin-top:10px;"></p>
+      </div>
+
+      <div>
+        <div class="box">
+          <h2>preview</h2>
+          <div class="output-area" id="preview-area">
+            <!-- preview goes here -->
+          </div>
+        </div>
+
+        <div class="box">
+          <h2>embed code</h2>
+          <p class="field-hint">Paste this into your website HTML. Itâ€™s self-contained (no external files).</p>
+          <textarea id="embed-code" class="code-block" rows="12" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer" id="donate">
+      <div class="footer-left">
+        <p class="made-by">made by a human. no company behind this.</p>
+        <p class="muted small">part of <a href="../../index.html">coin tools</a></p>
+      </div>
+      <div class="footer-right">
+        <p><strong>tips:</strong></p>
+        <div class="donation">
+          <span class="coin-label">BTC</span>
+          <code class="addr" id="btc-addr">15MMb621Kmkwv1Y6YkBztZW21QYradkKSb</code>
+          <button type="button" class="btn btn-tiny" data-copy="btc-addr">copy</button>
+        </div>
+        <div class="donation">
+          <span class="coin-label xmr">XMR</span>
+          <code class="addr" id="xmr-addr">45vCAwDeXLLB3j8LBy9tWQLAQNzSohrBhDcZJUBsvtbQ9xnQDGCv9bM7Wz6JSMNw1EThb88PxxU42f5XvxqB9Vor7st7qic</code>
+          <button type="button" class="btn btn-tiny" data-copy="xmr-addr">copy</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>
+

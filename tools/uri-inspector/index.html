@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Address / URI Inspector - coin tools</title>
+  <meta name="description" content="Inspect a Bitcoin address or BIP21 URI. Break it into parts and do basic format checks. Runs in your browser.">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="site-top">
+      <div>
+        <p class="site-name"><a href="../../index.html">coin tools</a></p>
+        <p class="site-tag">small crypto tools. no servers. no nonsense.</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../index.html">home</a>
+        <a href="../../index.html#tools" class="active">tools</a>
+        <a href="../../README.md">about</a>
+        <a href="#donate">donate</a>
+      </nav>
+    </div>
+
+    <div class="intro">
+      <h1>Address / URI Inspector</h1>
+      <p>Paste a Bitcoin address, a <code>bitcoin:</code> URI, or a Monero address. It’ll break it down and do basic format checks.</p>
+    </div>
+
+    <div class="box" style="max-width: 860px;">
+      <div class="field">
+        <label for="i-input">address or URI</label>
+        <textarea id="i-input" class="mono-input" rows="3" placeholder="bc1q...  or  bitcoin:bc1q...?amount=...  or  4..."></textarea>
+      </div>
+      <div id="i-result" class="output-area" style="margin-top:14px;"></div>
+      <p class="muted tiny" style="margin-top:10px;">Basic format checks only. This doesn’t prove an address belongs to someone or that funds are safe to send.</p>
+    </div>
+
+    <footer class="footer" id="donate">
+      <div class="footer-left">
+        <p class="made-by">made by a human. no company behind this.</p>
+        <p class="muted small">part of <a href="../../index.html">coin tools</a></p>
+      </div>
+      <div class="footer-right">
+        <p><strong>tips:</strong></p>
+        <div class="donation">
+          <span class="coin-label">BTC</span>
+          <code class="addr" id="btc-addr">15MMb621Kmkwv1Y6YkBztZW21QYradkKSb</code>
+          <button type="button" class="btn btn-tiny" data-copy="btc-addr">copy</button>
+        </div>
+        <div class="donation">
+          <span class="coin-label xmr">XMR</span>
+          <code class="addr" id="xmr-addr">45vCAwDeXLLB3j8LBy9tWQLAQNzSohrBhDcZJUBsvtbQ9xnQDGCv9bM7Wz6JSMNw1EThb88PxxU42f5XvxqB9Vor7st7qic</code>
+          <button type="button" class="btn btn-tiny" data-copy="xmr-addr">copy</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../../app.js"></script>
+  <script src="tool.js"></script>
+</body>
+</html>
