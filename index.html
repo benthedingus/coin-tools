@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>coin tools - small crypto tools that run in your browser</title>
+  <meta name="description" content="A small collection of free, open-source crypto tools that run entirely in your browser. No accounts, no tracking, no ads.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <div class="site-top">
+      <div>
+        <p class="site-name"><a href="index.html">coin tools</a></p>
+        <p class="site-tag">small crypto tools. no servers. no nonsense.</p>
+      </div>
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html" class="active">home</a>
+        <a href="#tools">tools</a>
+        <a href="README.md">about</a>
+        <a href="#donate">donate</a>
+      </nav>
+    </div>
+
+    <div class="intro">
+      <h1>a little toolbox for crypto stuff</h1>
+      <p>A bunch of small, free tools that run right in your browser. No accounts, no tracking, no ads. Just open a tool and use it.</p>
+      <p class="small">made by one person. open source. if something here saved you time, you can leave a tip.</p>
+    </div>
+
+    <div class="note">
+      <p><strong>heads up:</strong> everything here runs client-side. still, if you're using a tool with sensitive info (like a seed phrase), save the page and run it on an offline computer. don't trust random websites with money stuff &mdash; including this one. read the code.</p>
+    </div>
+
+    <main id="tools">
+
+      <section class="category">
+        <div class="category-head">
+          <h2>wallet &amp; seed tools</h2>
+          <p>the "be careful with this" section</p>
+        </div>
+        <div class="tool-grid">
+          <a class="tool-card" href="tools/seedpatch/index.html">
+            <div class="tool-card-top">
+              <h3>SeedPatch</h3>
+              <span class="tool-badge">bitcoin</span>
+            </div>
+            <p>Check a BIP39 seed phrase and find valid last words if you're missing the final one. Shows the checksum math in plain language.</p>
+            <div class="tool-meta">offline-friendly · no crypto libs</div>
+          </a>
+
+          <a class="tool-card" href="tools/wordlist-lookup/index.html">
+            <div class="tool-card-top">
+              <h3>BIP39 Word Lookup</h3>
+              <span class="tool-badge">bitcoin</span>
+            </div>
+            <p>Search the BIP39 English wordlist by word or number. Handy for checking a smudged word on a backup.</p>
+            <div class="tool-meta">2048 words · instant search</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="category-head">
+          <h2>payments &amp; donations</h2>
+          <p>get paid, leave tips, make it easy for people</p>
+        </div>
+        <div class="tool-grid">
+          <a class="tool-card" href="tools/qr/index.html">
+            <div class="tool-card-top">
+              <h3>Address QR Maker</h3>
+              <span class="tool-badge">any coin</span>
+            </div>
+            <p>Turn a crypto address (or any text) into a clean QR code. Pick colors, size, and a label, then download it as a PNG.</p>
+            <div class="tool-meta">client-side · downloadable</div>
+          </a>
+
+          <a class="tool-card" href="tools/donation-embed/index.html">
+            <div class="tool-card-top">
+              <h3>Donation Widget Builder</h3>
+              <span class="tool-badge">btc + xmr</span>
+            </div>
+            <p>Make a small donation box for your website with Bitcoin and Monero addresses. Customize it, preview it, copy the embed code.</p>
+            <div class="tool-meta">copy-paste embed · live preview</div>
+          </a>
+
+          <a class="tool-card" href="tools/bip21/index.html">
+            <div class="tool-card-top">
+              <h3>Bitcoin Payment Link</h3>
+              <span class="tool-badge">bitcoin</span>
+            </div>
+            <p>Build a BIP21 <code>bitcoin:</code> link with amount, label, and message. Get a QR code and a clickable link you can share.</p>
+            <div class="tool-meta">BIP21 · QR included</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="category">
+        <div class="category-head">
+          <h2>handy stuff</h2>
+          <p>small calculators and converters</p>
+        </div>
+        <div class="tool-grid">
+          <a class="tool-card" href="tools/sats-converter/index.html">
+            <div class="tool-card-top">
+              <h3>Sats Converter</h3>
+              <span class="tool-badge">bitcoin</span>
+            </div>
+            <p>Convert between sats, BTC, and fiat. Simple, fast, no API calls (you set the price).</p>
+            <div class="tool-meta">offline · manual price</div>
+          </a>
+
+          <a class="tool-card" href="tools/fee-estimator/index.html">
+            <div class="tool-card-top">
+              <h3>Fee Estimator</h3>
+              <span class="tool-badge">bitcoin</span>
+            </div>
+            <p>Estimate a Bitcoin transaction's vbytes and fee from input/output types and your chosen sat/vB rate.</p>
+            <div class="tool-meta">quick estimate · no API</div>
+          </a>
+
+          <a class="tool-card" href="tools/uri-inspector/index.html">
+            <div class="tool-card-top">
+              <h3>Address / URI Inspector</h3>
+              <span class="tool-badge">btc + xmr</span>
+            </div>
+            <p>Paste a Bitcoin address, a BIP21 URI, or a Monero address and see what it is. Basic format checks, no network calls.</p>
+            <div class="tool-meta">format check · parser</div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="note" style="margin-top: 10px;">
+      <p><strong>want another tool?</strong> This is meant to grow over time. If you have an idea for a small crypto tool that should exist, open an issue or just build it and send a patch.</p>
+    </div>
+
+    <footer class="footer" id="donate">
+      <div class="footer-left">
+        <p class="made-by">made by a human. no company behind this.</p>
+        <p class="muted small">open source, free to use, no ads, no tracking.</p>
+        <p class="muted small">everything runs in your browser. view the source, copy it, host it yourself.</p>
+      </div>
+      <div class="footer-right">
+        <p><strong>tips keep this going:</strong></p>
+        <div class="donation">
+          <span class="coin-label">BTC</span>
+          <code class="addr" id="btc-addr">15MMb621Kmkwv1Y6YkBztZW21QYradkKSb</code>
+          <button type="button" class="btn btn-tiny" data-copy="btc-addr">copy</button>
+        </div>
+        <div class="donation">
+          <span class="coin-label xmr">XMR</span>
+          <code class="addr" id="xmr-addr">45vCAwDeXLLB3j8LBy9tWQLAQNzSohrBhDcZJUBsvtbQ9xnQDGCv9bM7Wz6JSMNw1EThb88PxxU42f5XvxqB9Vor7st7qic</code>
+          <button type="button" class="btn btn-tiny" data-copy="xmr-addr">copy</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
